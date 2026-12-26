@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>Khám vai tại nhà</title>
+<style>
+:root{
+  --giay:#f4f8f5; --the:#fdfefd; --muc:#17332c; --muc2:#48635b; --vien:#c3d5cc; --vien-dam:#7d988d;
+  --nen-nhat:#e3efe8; --xanh:#1d5f50; --xanh-dam:#154a3e; --chu-tren-xanh:#f6fbf8;
+  --cam:#c8500a; --cam-nhat:#fdeee2; --do:#a32118; --do-nhat:#fbeae7; --than:#bcd2c7; --than-dam:#8fae9f;
+  --chu: -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:var(--chu);font-size:20px;line-height:1.55;color:var(--muc);background:var(--giay);-webkit-text-size-adjust:100%}
+::selection{background:var(--nen-nhat)}
+h1{font-size:30px;line-height:1.25;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:25px;line-height:1.32;margin:0 0 8px;font-weight:700}
+p{margin:0 0 14px}
+.phu{color:var(--muc2);font-size:18px}
+.khung{max-width:560px;margin:0 auto;padding:20px 20px 132px}
+.dau{max-width:560px;margin:0 auto;padding:14px 20px 0;display:flex;align-items:center;justify-content:space-between;font-size:16px;color:var(--muc2)}
+.tien{height:8px;border-radius:4px;background:var(--vien);max-width:520px;margin:10px auto 0;overflow:hidden}
+.tien i{display:block;height:100%;background:var(--xanh);width:100%;transform-origin:left;transform:scaleX(0);transition:transform .25s ease-out}
+.vien-tien{padding:0 20px}
+button,.nut{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:manipulation}
+.nut{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:12px 18px;border-radius:12px;border:2px solid var(--vien-dam);background:var(--the);font-weight:600;text-align:center;text-decoration:none}
+.nut:active{transform:scale(.98)}
+.nut.chinh{background:var(--xanh);border-color:var(--xanh);color:var(--chu-tren-xanh)}
+.nut.chinh:active{background:var(--xanh-dam)}
+.nut[disabled]{background:var(--nen-nhat);border-color:var(--vien);color:var(--muc2);cursor:default}
+.nut.mong{border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:4px;font-weight:500;color:var(--xanh);min-height:52px}
+button:focus-visible,.nut:focus-visible,input:focus-visible,textarea:focus-visible,label.chon:focus-within{outline:4px solid var(--cam);outline-offset:2px}
+.day{position:fixed;left:0;right:0;bottom:0;background:var(--the);border-top:1px solid var(--vien);padding:12px 20px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.day div{max-width:520px;margin:0 auto;display:flex}
+.day .lui{width:112px;flex:none;margin-right:12px}
+.chon{display:flex;align-items:center;width:100%;min-height:62px;margin:0 0 10px;padding:12px 16px;border:2px solid var(--vien-dam);border-radius:12px;background:var(--the);text-align:left}
+.chon .o{flex:none;width:28px;height:28px;border-radius:50%;border:3px solid var(--vien-dam);margin-right:14px;background:var(--the)}
+.chon.vuong .o{border-radius:7px}
+.chon.co{border-color:var(--xanh);background:var(--nen-nhat);font-weight:600}
+.chon.co .o{border-color:var(--xanh);background:var(--xanh);box-shadow:inset 0 0 0 4px var(--the)}
+.muoi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:10px;margin:0 0 6px}
+.muoi button{min-height:62px;border:2px solid var(--vien-dam);border-radius:12px;background:var(--the);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.muoi button.co{background:var(--xanh);border-color:var(--xanh);color:var(--chu-tren-xanh)}
+.haidau{display:flex;justify-content:space-between;color:var(--muc2);font-size:18px;line-height:1.35}
+.haidau span{max-width:46%}.haidau span+span{text-align:right}
+.vach{position:relative;margin:26px 0 8px;height:72px;touch-action:none;cursor:pointer}
+.vach .duong{position:absolute;left:0;right:0;top:34px;height:6px;border-radius:3px;background:var(--muc)}
+.vach .duong:before,.vach .duong:after{content:"";position:absolute;top:-13px;width:4px;height:32px;background:var(--muc);border-radius:2px}
+.vach .duong:before{left:0}.vach .duong:after{right:0}
+.vach .kim{position:absolute;top:8px;width:10px;height:58px;margin-left:-5px;border-radius:5px;background:var(--cam);display:none}
+.vach.co .kim{display:block}
+.vach:focus-visible{outline:4px solid var(--cam);outline-offset:6px;border-radius:8px}
+.to{font-size:56px;font-weight:700;line-height:1.1;text-align:center;margin:4px 0;font-variant-numeric:tabular-nums}
+.bao{border-radius:12px;padding:16px 18px;background:var(--nen-nhat);margin:0 0 16px}
+.bao.cam{background:var(--cam-nhat)}.bao.do{background:var(--do-nhat);color:var(--do);font-weight:600}
+.bao p:last-child{margin-bottom:0}
+.buoc{margin:0 0 16px;padding:0;list-style:none}
+.buoc li{padding:10px 0 10px 0;border-bottom:1px solid var(--vien)}
+.buoc li:last-child{border-bottom:0}
+.buoc b{display:block}
+.hinh{display:block;width:100%;height:250px;margin:6px 0 10px;background:var(--the);border-radius:12px}
+.haicot{display:flex;align-items:flex-start;margin:0 0 12px}
+.haicot svg{flex:none;width:112px;height:112px;margin-right:14px;background:var(--the);border-radius:12px}
+.nam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;margin:6px 0 12px}
+.nam div{background:var(--the);border-radius:10px;text-align:center;font-size:16px;line-height:1.25;padding:4px 2px 8px}
+.nam svg{display:block;width:100%}
+video,.anhxem{display:block;width:100%;max-height:46vh;border-radius:12px;background:var(--muc);object-fit:contain;margin:0 0 12px}
+.anhnho{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;margin:0 0 12px}
+.anhnho img{width:100%;height:110px;object-fit:cover;border-radius:10px;display:block}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+input[type=text],textarea{font:inherit;color:inherit;width:100%;padding:14px;border:2px solid var(--vien-dam);border-radius:12px;background:var(--the)}
+textarea{font-size:16px;line-height:1.45;min-height:150px;resize:vertical}
+.so{display:flex;align-items:center;justify-content:center;margin:8px 0 14px}
+.so button{width:64px;height:64px;border-radius:50%;border:2px solid var(--vien-dam);background:var(--the);font-size:32px;line-height:1}
+.so output{min-width:130px;text-align:center;font-size:26px;font-weight:700}
+.dongy{display:flex;align-items:flex-start;padding:16px;border:2px solid var(--vien-dam);border-radius:12px;background:var(--the);margin:0 0 14px;cursor:pointer}
+.dongy input{width:30px;height:30px;flex:none;margin:2px 14px 0 0;accent-color:var(--xanh)}
+.cach{height:10px}
+summary{padding:14px 0;font-weight:600;cursor:pointer;color:var(--xanh)}
+.thongbao{min-height:28px;font-weight:600;color:var(--xanh);margin:8px 0 4px}
+/* màn quay: đếm giây, nhắc từng nhịp */
+.quay{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--muc);color:var(--chu-tren-xanh);z-index:9}
+.quay video{position:absolute;top:0;left:0;width:100%;height:100%;max-height:none;margin:0;border-radius:0;object-fit:contain}
+.quay .khuon{position:absolute;top:13%;left:16%;right:16%;bottom:27%;border:3px dashed rgba(246,251,248,.75);border-radius:18px}
+.quay .tren{position:absolute;top:0;left:0;right:0;padding:18px 20px 22px;padding-top:calc(18px + env(safe-area-inset-top));background:rgba(23,51,44,.82);text-align:center;font-size:27px;line-height:1.25;font-weight:700;min-height:86px}
+.quay .duoi{position:absolute;left:0;right:0;bottom:0;padding:14px 20px;padding-bottom:calc(14px + env(safe-area-inset-bottom));background:rgba(23,51,44,.82);display:flex;align-items:center;justify-content:space-between}
+.quay .dem{font-size:64px;font-weight:700;line-height:1;min-width:86px;text-align:center;font-variant-numeric:tabular-nums}
+.quay .thanh{position:absolute;left:0;bottom:100%;height:8px;width:100%;background:var(--cam);transform-origin:left;transform:scaleX(0)}
+.quay .hinhnho{width:92px;height:104px;background:var(--the);border-radius:10px;overflow:hidden;flex:none}
+.quay .hinhnho svg{width:100%;height:100%;margin:0}
+.quay .thoi{min-height:52px;padding:8px 18px;border:2px solid var(--chu-tren-xanh);border-radius:12px;background:transparent;color:var(--chu-tren-xanh);font-weight:600}
+.xongclip{display:flex;align-items:center;font-size:24px;font-weight:700;margin:0 0 12px}
+.xongclip svg{width:46px;height:46px;margin-right:12px;flex:none}
+.cham{display:flex;margin:0 0 14px}.cham i{flex:1;height:10px;border-radius:5px;background:var(--vien);margin-right:6px}.cham i:last-child{margin-right:0}.cham i.co{background:var(--xanh)}.cham i.nay{background:var(--cam)}
+/* trang in ra ảnh gửi Zalo */
+.in{width:1080px;padding:56px 56px 48px;background:var(--giay);font-size:35px;line-height:1.42}
+.in h1{font-size:62px;margin-bottom:14px}.in h2{font-size:42px;margin-bottom:6px}
+.in .hang{display:flex;align-items:center;padding:24px 0;border-top:3px solid var(--vien)}
+.in .hang>svg{flex:none;width:300px;height:330px;margin-right:36px;background:var(--the);border-radius:20px}
+.in p{margin:0 0 8px}.in .cam{color:var(--cam);font-weight:600}
+.in .nam{grid-template-columns:repeat(5,minmax(0,1fr))}.in .nam div{font-size:25px}.in .hang>svg.hinh{height:330px}
+@media (max-width:350px){body{font-size:18px}.khung{padding-left:14px;padding-right:14px}.day .lui{width:92px}}
+@media (prefers-reduced-motion:reduce){.tien i{transition:none}.nut:active{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Bản tĩnh: hiện khi điện thoại chỉ xem trước tệp mà không chạy được trang (thường gặp trên iPhone khi mở tệp từ Zalo) -->
+<div id="tinh" class="khung">
+  <h1>Khám vai tại nhà</h1>
+  <div class="bao cam"><p><b>Nếu không thấy nút «Bắt đầu»:</b> anh/chị không cần làm trên trang này. Trả lời các câu dưới đây bằng tin nhắn Zalo cho bác sĩ.</p></div>
+  <h2>Trả lời bằng tin nhắn</h2>
+  <ol>
+    <li>Có sốt, vết mổ sưng đỏ hay chảy dịch, tay tê yếu hơn không?</li>
+    <li>Lúc này vai đau mấy điểm? 0 là không đau, 10 là đau không chịu nổi.</li>
+    <li>Vai có làm mất ngủ không?</li>
+    <li>Tay bên mổ với thoải mái tới đâu: thắt lưng, ngực, cổ, đỉnh đầu hay cao hơn đầu?</li>
+    <li>Nếu vai bình thường là 100 phần, vai mổ được mấy phần?</li>
+    <li>Đã đi làm lại chưa?</li>
+  </ol>
+  <h2>Chỉ quay khi bác sĩ đã nói anh/chị được giơ tay</h2>
+  <p><b>Đang sốt, vết mổ chảy dịch, vai đau tăng hay tay tê yếu hơn: đừng giơ tay, gọi bác sĩ ngay. Khó thở, đau ngực: gọi 115.</b></p>
+  <p>Được giơ tay thì quay 5 clip, mỗi clip khoảng 10 giây. Giơ tới mức chưa đau thì dừng, giữ 3 giây. Đau nhói thì ngừng.</p>
+  <ol>
+    <li>Dang tay sang bên rồi lên cao. Người quay đứng trước mặt.</li>
+    <li>Hai tay ra sau gáy, lên đỉnh đầu, rồi giơ thẳng. Người quay đứng trước mặt.</li>
+    <li>Đưa tay ra trước rồi lên cao. Người quay đứng bên phía vai mổ.</li>
+    <li>Đưa tay ra sau lưng, ngón cái đưa lên cao dần. Người quay đứng sau lưng.</li>
+    <li>Ngồi ghế, khuỷu ép sát sườn, xoay bàn tay ra ngoài. Người quay đứng sau, giơ điện thoại cao quá đầu, chĩa thẳng xuống.</li>
+  </ol>
+</div>
+
+<div id="app" hidden></div>
+
+<script>
+(function(){
+'use strict';
+/* ───────── tham số trên link: #ma=SC000&goi=du  (goi: du = quay 5 động tác và vài câu · som = mới mổ hoặc chưa được giơ tay: vài câu, ảnh vết mổ · them=1 = hỏi thêm thể thao, hài lòng, nằm viện lại, dùng từ mốc 6 tháng) ───────── */
+function giaiMa(x){try{return decodeURIComponent(x);}catch(e){return x;}}
+function thamSo(){var o={},h=(location.hash||'').replace(/^#/,'');h.split('&').forEach(function(c){var i=c.indexOf('=');if(i>0)o[c.slice(0,i)]=giaiMa(c.slice(i+1));else if(c)o[c]='1';});return o;}
+var P=thamSo();
+var IT_DONG=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ───────── hình vẽ: vẽ cho vai PHẢI, vai trái thì lật gương ───────── */
+var MAU={than:'var(--than)',dam:'var(--than-dam)',cam:'var(--cam)',muc:'var(--muc)'};
+function xoay(tu,den){return IT_DONG||P.in1||P.in2?'':'<animateTransform attributeName="transform" type="rotate" values="'+[tu,tu,den,den,tu].join(';')+'" keyTimes="0;.1;.5;.82;1" dur="4.6s" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;.4 0 .2 1" repeatCount="indefinite"/>';}
+function svg(trong,lat,nhan){return '<svg class="hinh" viewBox="0 0 240 270" role="img" aria-label="'+nhan+'">'+(lat?'<g transform="translate(240 0) scale(-1 1)">'+trong+'</g>':trong)+'</svg>';}
+var THAN_TRUOC='<path d="M88 80 Q120 68 152 80 L148 168 Q120 176 92 168Z" fill="'+MAU.than+'"/><path d="M93 164 L90 262 H112 L119 188 H121 L128 262 H150 L147 164Z" fill="'+MAU.dam+'"/><rect x="112" y="54" width="16" height="22" fill="'+MAU.than+'"/>';
+function canh(x,y,dai,goc,mau,anim,day){return '<g transform="translate('+x+' '+y+')"><g transform="rotate('+goc+')">'+(anim||'')+'<line x1="0" y1="0" x2="0" y2="'+dai+'" stroke="'+mau+'" stroke-width="'+(day||16)+'" stroke-linecap="round"/></g></g>';}
+function bong(x,y,dai,goc){return '<g transform="translate('+x+' '+y+') rotate('+goc+')"><line x1="0" y1="0" x2="0" y2="'+dai+'" stroke="'+MAU.cam+'" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round"/></g>';}
+var HINH={
+  gap:function(lat){return svg(
+    '<path d="M104 78 Q118 66 133 78 L135 168 Q118 175 102 168Z" fill="'+MAU.than+'"/><path d="M103 164 L104 256 Q104 262 110 262 H142 Q142 252 128 250 L134 164Z" fill="'+MAU.dam+'"/><rect x="110" y="54" width="16" height="20" fill="'+MAU.than+'"/>'+
+    '<circle cx="118" cy="38" r="20" fill="'+MAU.than+'"/><path d="M136 32 L145 41 L136 45Z" fill="'+MAU.than+'"/>'+
+    bong(118,90,84,-158)+canh(118,90,82,(IT_DONG||P.in1||P.in2)?-120:0,MAU.cam,xoay(0,-158)),lat,'Đưa tay ra trước rồi lên cao, nhìn từ bên');},
+  dang:function(lat){return svg(
+    THAN_TRUOC+'<circle cx="120" cy="38" r="20" fill="'+MAU.than+'"/><circle cx="113" cy="36" r="2.4" fill="'+MAU.muc+'"/><circle cx="127" cy="36" r="2.4" fill="'+MAU.muc+'"/>'+
+    canh(149,90,80,-6,MAU.dam)+bong(91,90,84,152)+canh(91,90,82,(IT_DONG||P.in1||P.in2)?112:6,MAU.cam,xoay(6,152)),lat,'Dang tay sang bên rồi lên cao, nhìn từ trước');},
+  xoayngoai:function(lat){return svg(
+    '<rect x="70" y="150" width="100" height="78" rx="14" fill="none" stroke="'+MAU.dam+'" stroke-width="3" stroke-dasharray="4 6"/>'+
+    '<line x1="101" y1="176" x2="99" y2="96" stroke="'+MAU.dam+'" stroke-width="26" stroke-linecap="round"/><line x1="139" y1="176" x2="141" y2="96" stroke="'+MAU.dam+'" stroke-width="26" stroke-linecap="round"/>'+
+    '<ellipse cx="120" cy="180" rx="58" ry="22" fill="'+MAU.than+'"/><circle cx="120" cy="178" r="20" fill="'+MAU.muc+'"/><path d="M113 160 L120 150 L127 160Z" fill="'+MAU.muc+'"/>'+
+    '<line x1="62" y1="176" x2="76" y2="122" stroke="'+MAU.dam+'" stroke-width="14" stroke-linecap="round"/>'+
+    bong(178,176,72,180)+bong(178,176,76,228)+'<circle cx="178" cy="176" r="11" fill="'+MAU.cam+'"/>'+canh(178,176,66,(IT_DONG||P.in1||P.in2)?218:180,MAU.cam,xoay(180,228),14)+
+    '<text x="120" y="256" text-anchor="middle" font-size="15" fill="'+MAU.muc+'"'+(lat?' transform="translate(240 0) scale(-1 1)"':'')+'>Nhìn từ trên xuống</text>',lat,'Khuỷu ép sườn, xoay bàn tay ra ngoài, nhìn từ trên xuống');},
+  saulung:function(lat){var tinh=(IT_DONG||P.in1||P.in2);return svg(
+    THAN_TRUOC+'<circle cx="120" cy="38" r="20" fill="'+MAU.muc+'"/>'+canh(91,90,80,6,MAU.dam)+
+    '<polyline fill="none" stroke="'+MAU.cam+'" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" points="'+(tinh?'149,90 172,134 124,142':'149,90 160,132 156,170')+'">'+
+    (tinh?'':'<animate attributeName="points" dur="5.5s" repeatCount="indefinite" keyTimes="0;.1;.3;.5;.65;.85;1" values="149,90 160,132 156,170;149,90 160,132 156,170;149,90 170,134 132,170;149,90 174,134 126,150;149,90 174,130 122,122;149,90 174,130 122,122;149,90 160,132 156,170"/>')+
+    '</polyline><path d="M112 172 V116" stroke="'+MAU.cam+'" stroke-width="3" stroke-dasharray="5 7" fill="none"/><path d="M106 122 L112 112 L118 122" stroke="'+MAU.cam+'" stroke-width="3" fill="none" stroke-linecap="round"/>',lat,'Đưa tay ra sau lưng, ngón cái lên cao dần, nhìn từ sau');},
+};
+/* 5 tư thế: hai tay cùng làm */
+var TT5=[['Sau gáy, khuỷu ra trước','90,72 98,40 112,40'],['Sau gáy, khuỷu ra sau','90,72 56,46 104,44'],['Đỉnh đầu, khuỷu ra trước','90,72 94,30 112,14'],['Đỉnh đầu, khuỷu ra sau','90,72 54,36 110,14'],['Giơ thẳng hai tay','90,72 86,34 84,0']];
+function motTuThe(i,lat){
+  var tay='<polyline points="'+TT5[i][1]+'" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="';
+  var dau='<circle cx="120" cy="30" r="18" fill="'+MAU.than+'"/><circle cx="114" cy="29" r="2.2" fill="'+MAU.muc+'"/><circle cx="126" cy="29" r="2.2" fill="'+MAU.muc+'"/>';
+  var cap=(tay+(lat?MAU.dam:MAU.cam)+'"/>')+'<g transform="translate(240 0) scale(-1 1)">'+tay+(lat?MAU.cam:MAU.dam)+'"/></g>';
+  return '<svg viewBox="40 -10 160 140" aria-hidden="true"><path d="M88 66 Q120 54 152 66 L148 128 H92Z" fill="'+MAU.than+'"/>'+(i<2?cap+dau:dau+cap)+'</svg>';}
+function namTuThe(lat){return '<div class="nam">'+TT5.map(function(t,i){return '<div>'+motTuThe(i,lat)+(i+1)+'. '+t[0]+'</div>';}).join('')+'</div>';}
+/* sơ đồ chỗ đứng của người quay (nhìn từ trên), vẽ cho vai phải */
+function choDung(kieu,lat){
+  var may='<rect x="-9" y="-15" width="18" height="30" rx="4" fill="'+MAU.muc+'"/><circle cx="0" cy="-8" r="2.6" fill="var(--the)"/>';
+  var nguoi='<ellipse cx="60" cy="62" rx="24" ry="10" fill="'+MAU.than+'"/><circle cx="60" cy="61" r="9" fill="'+MAU.dam+'"/><path d="M56 53 L60 46 L64 53Z" fill="'+MAU.dam+'"/><circle cx="83" cy="62" r="6" fill="'+MAU.cam+'"/>';
+  var g='';
+  if(kieu==='ben')g=nguoi+'<path d="M112 62 L70 40 L70 84Z" fill="var(--cam-nhat)" opacity=".75"/>'+nguoi+'<g transform="translate(108 62)">'+may+'</g>';
+  if(kieu==='truoc')g='<path d="M60 16 L34 60 L86 60Z" fill="var(--cam-nhat)"/>'+nguoi+'<g transform="translate(60 14) rotate(90)">'+may+'</g>';
+  if(kieu==='sau')g='<path d="M60 104 L34 60 L86 60Z" fill="var(--cam-nhat)"/>'+nguoi+'<g transform="translate(60 106) rotate(90)">'+may+'</g>';
+  if(kieu==='tren')g='<path d="M62 20 L36 108 L92 108Z" fill="var(--cam-nhat)"/><g transform="translate(62 16) rotate(90)">'+may+'</g><circle cx="64" cy="54" r="9" fill="'+MAU.dam+'"/><path d="M57 64 H71 L73 92 H96 V112 H88 V102 H56Z" fill="'+MAU.than+'"/><circle cx="26" cy="38" r="8" fill="'+MAU.dam+'"/><path d="M19 48 H33 L33 112 H19Z" fill="'+MAU.dam+'"/><path d="M30 52 L52 20" stroke="'+MAU.dam+'" stroke-width="7" stroke-linecap="round"/>';
+  return '<svg viewBox="0 0 120 120" aria-hidden="true">'+(lat&&kieu!=='tren'?'<g transform="translate(120 0) scale(-1 1)">'+g+'</g>':g)+'</svg>';
+}
+function mucTay(k){ /* câu «tay với tới đâu»: 6 mức */
+  var y=[176,150,112,80,28,6], tay=['91,90 84,132 88,176','91,90 74,128 100,150','91,90 72,122 112,112','91,90 66,112 108,78','91,90 62,56 112,24','91,90 78,44 76,4'];
+  var g=THAN_TRUOC+canh(149,90,80,-6,MAU.dam)+'<circle cx="120" cy="38" r="20" fill="'+MAU.than+'"/><circle cx="113" cy="36" r="2.4" fill="'+MAU.muc+'"/><circle cx="127" cy="36" r="2.4" fill="'+MAU.muc+'"/>';
+  var c=k==null?'':'<line x1="30" x2="210" y1="'+y[k]+'" y2="'+y[k]+'" stroke="'+MAU.cam+'" stroke-width="3" stroke-dasharray="5 7"/><polyline points="'+tay[k]+'" fill="none" stroke="'+MAU.cam+'" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>';
+  if(k==null)c=canh(91,90,80,6,MAU.cam);
+  return svg(g+c,D.ben==='T','Mức với tay');
+}
+
+/* ───────── nội dung clip ───────── */
+/* nhip: [lời nhắc, số giây]. Tổng mỗi động tác khác nhau 1,5 giây (9 · 15 · 10,5 · 12 · 13,5): Zalo đổi tên tệp nhưng giữ độ dài, nhờ đó bảng bác sĩ nhận ra clip nào là động tác nào. */
+var CLIP=[
+ {k:'c1',ma:'dang',ten:'Dang tay sang bên',tep:'1-dang',hinh:function(l){return HINH.dang(l);},cho:'truoc',nhip:[['Dang tay sang bên, lên cao dần',4],['Giữ yên',3],['Hạ tay xuống',2]],
+  lam:'Đứng thẳng, duỗi khuỷu. Dang tay sang bên rồi lên cao tới mức chưa đau.',quay:'Đứng trước mặt, cách 2–3 mét, lấy từ đầu gối tới trên đầu.'},
+ {k:'c2',ma:'len-dau',ten:'Hai tay lên đầu',nam:1,tep:'2-tay-len-dau',hinh:function(l){return namTuThe(l);},cho:'truoc',nhip:[['Hai tay sau gáy, khuỷu ra trước',3],['Vẫn sau gáy, mở khuỷu ra',3],['Hai tay lên đỉnh đầu, khuỷu ra trước',3],['Vẫn đỉnh đầu, mở khuỷu ra',3],['Giơ thẳng hai tay',3]],
+  lam:'Làm cả hai tay, lần lượt 5 tư thế như hình. Tư thế nào đau thì bỏ qua.',quay:'Vẫn đứng trước mặt, lấy từ bụng tới trên đầu.'},
+ {k:'c3',ma:'gap',ten:'Đưa tay ra trước, lên cao',tep:'3-gap-truoc',hinh:function(l){return HINH.gap(l);},cho:'ben',nhip:[['Đưa tay ra trước, lên cao dần',4.5],['Giữ yên',3.5],['Hạ tay xuống',2.5]],
+  lam:'Đứng thẳng, duỗi khuỷu. Đưa tay ra trước rồi lên cao tới mức chưa đau.',quay:'Bước sang bên phía vai mổ, cách 2–3 mét, lấy từ đầu gối tới trên đầu.'},
+ {k:'c4',ma:'sau-lung',ten:'Đưa tay ra sau lưng',tep:'4-sau-lung',hinh:function(l){return HINH.saulung(l);},cho:'sau',nhip:[['Đưa tay bên mổ ra sau lưng',3],['Đưa ngón cái lên cao dần',3.5],['Giữ yên',3.5],['Thả tay xuống',2]],
+  lam:'Vén áo cho thấy lưng. Đưa tay bên mổ ra sau lưng, ngón cái chỉ lên, lên cao tới mức chưa đau.',quay:'Bước ra sau lưng, cách 1–2 mét, lấy từ gáy tới mông.'},
+ {k:'c5',ma:'xoay-ngoai',ten:'Xoay bàn tay ra ngoài',tep:'5-xoay-ngoai',hinh:function(l){return HINH.xoayngoai(l);},cho:'tren',nhip:[['Khuỷu ép sườn, bàn tay chỉ thẳng trước',3],['Xoay bàn tay ra ngoài',4],['Giữ yên',4],['Trở về',2.5]],
+  lam:'Ngồi ghế. Khuỷu ép sát sườn, gập vuông góc. Xoay bàn tay ra ngoài tới mức chưa đau, khuỷu vẫn ép sườn.',quay:'Đứng ngay sau lưng, giơ điện thoại cao quá đầu người bệnh, chĩa thẳng xuống, thấy đủ hai vai và bàn tay.'}
+];
+
+/* ───────── dữ liệu trả lời ───────── */
+var D={}, TEP={}, KHOA='khamvai:', i=0, LUONG=[];
+function hopLe(m){return /^SC\d{3}$/.test(m||'');}
+function luu(){D.luc=Date.now();try{localStorage.setItem(KHOA+D.ma,JSON.stringify(D));if(hopLe(D.ma))localStorage.setItem(KHOA+'cuoi',D.ma);}catch(e){}}
+function mo(ma){try{var x=JSON.parse(localStorage.getItem(KHOA+ma)||'null');if(x&&x.ma===ma&&x.goi===GOI&&Date.now()-(x.luc||0)<(x.xong?14:3)*864e5)return x;}catch(e){}return null;}
+var DAU=[['sot','Sốt từ 38 độ'],['vm','Vết mổ sưng đỏ, đau hơn, chảy dịch hoặc mủ'],['dt','Vai đau tăng đột ngột, hoặc nghe tiếng «rắc»'],['te','Bàn tay tê, yếu hoặc lạnh tím hơn trước'],['kt','Khó thở hoặc đau ngực']];
+var LUA={
+ ngu:[['Không, ngủ bình thường',2],['Thỉnh thoảng',1],['Đêm nào cũng vậy',0]],
+ tt:[['Dưới thắt lưng',0],['Ngang thắt lưng',2],['Ngang giữa ngực',4],['Ngang cổ',6],['Tới đỉnh đầu',8],['Cao hơn đầu',10]],
+ dl:[['Chưa đi làm lại','0'],['Làm lại một phần','1'],['Làm lại hoàn toàn','2'],['Trước khi gãy cũng không đi làm','NA']],
+ th:[['Có','1'],['Không','0'],['Trước khi gãy cũng không chơi','NA']],
+ hl:[['Rất hài lòng','4'],['Hài lòng','3'],['Bình thường','2'],['Không hài lòng','1']],
+ cl:[['Có','1'],['Không','0']],
+ nv:[['Không','0'],['Có','1']],
+ ben:[['Vai phải','P'],['Vai trái','T']],
+ thuan:[['Tay phải','P'],['Tay trái','T']]
+};
+function nhan(bang,v){var r=LUA[bang].filter(function(x){return String(x[1])===String(v);})[0];return r?r[0]:'bỏ qua';}
+function dungLuong(){
+  var co=D.dau&&D.dau.length&&D.dau[0]!=='khong';
+  var som=D.goi!=='du'||co, quay=!som;
+  D.som=som?1:0;D.quay=quay?1:0;
+  var a=['chao','dau'];
+  if(co)a.push('goi_bs');
+  a.push('ben');
+  if(quay){a.push('truoc_quay');CLIP.forEach(function(c){a.push(c.k);});}
+  a.push('v','a','ngu');
+  if(!som)a.push('cv','gt','tt','ssv','dl');
+  if(!som&&D.them)a.push('th','hl','cl','nv');
+  a.push('seo','phim','gui');
+  LUONG=a;
+}
+
+/* clip và ảnh cất trong máy người bệnh (IndexedDB) để lỡ tải lại trang không phải quay lại; xoá khi người bệnh bấm xoá hoặc sang lần khám khác */
+function kho(viec){try{var r=indexedDB.open('khamvai',1);r.onupgradeneeded=function(){r.result.createObjectStore('tep');};r.onsuccess=function(){try{viec(r.result.transaction('tep','readwrite').objectStore('tep'));}catch(e){}};r.onerror=function(){};}catch(e){}}
+function catTep(k){var ds=(TEP[k]||[]).map(function(x){return {ten:x.f.name||x.f.tenMoi,loai:x.f.type,b:x.f};});kho(function(s){if(ds.length)s.put(ds,D.ma+k);else s.delete(D.ma+k);});}
+function layTep(xong){var con=CLIP.map(function(c){return c.k;}).concat(['seo','phim']),n=con.length,het=false;function thoi(){if(!het){het=true;xong();}}setTimeout(thoi,1500);
+  if(!window.indexedDB)return thoi();
+  kho(function(s){con.forEach(function(k){var r=s.get(D.ma+k);r.onsuccess=function(){if(r.result&&r.result.length)TEP[k]=r.result.map(function(x){var f=x.b;try{f=new File([x.b],x.ten,{type:x.loai});}catch(e){}return {f:f,url:URL.createObjectURL(f)};});if(!--n)thoi();};r.onerror=function(){if(!--n)thoi();};});});}
+function xoaTep(){kho(function(s){CLIP.map(function(c){return c.k;}).concat(['seo','phim']).forEach(function(k){s.delete(D.ma+k);});});}
+
+/* ───────── khung màn hình ───────── */
+var app=document.getElementById('app');
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d;}
+function man(html,tuy){
+  tuy=tuy||{};
+  var tong=LUONG.length-1, pt=Math.round(i/tong*100);
+  app.innerHTML='<div class="dau"><span>Mã '+(D.ma||'—')+'</span><span>'+(i?('Bước '+i+' trên '+tong):'')+'</span></div>'+
+   '<div class="vien-tien"><div class="tien" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pt+'" aria-label="Đã làm"><i></i></div></div>'+
+   '<main class="khung" tabindex="-1">'+html+'</main>'+
+   (tuy.khongday?'':'<div class="day"><div>'+(i?'<button class="nut lui" id="lui">Lùi</button>':'')+'<button class="nut chinh" id="tiep">'+(tuy.tiep||'Tiếp')+'</button></div></div>');
+  app.querySelector('.tien i').style.transform='scaleX('+(pt/100)+')';
+  var l=document.getElementById('lui');if(l)l.onclick=lui;
+  var t=document.getElementById('tiep');if(t){t.disabled=!!tuy.cho;t.onclick=tuy.khiTiep||tiep;}
+  window.scrollTo(0,0);
+}
+function duoc(){var t=document.getElementById('tiep');if(t)t.disabled=false;}
+function tiep(){clearTimeout(tuSang.h);if(i<LUONG.length-1){i++;ve();}}
+function lui(){clearTimeout(tuSang.h);tatMay();if(D.hoi_lai){delete D.hoi_lai;D.do_dang=LUONG[Math.max(1,i-1)];D.dau=[];dungLuong();i=1;ve();return;}if(i>0){i--;ve();}} /* mở lại bài cũ rồi lùi: hỏi lại dấu hiệu trước */
+function ve(){var k=LUONG[i];if(!/^c\d$/.test(k))tatMay();D.buoc=k;luu();MAN[k]();}
+/* chạm xong tự sang câu sau; trong lúc chờ mà bấm nút khác thì thôi */
+function tuSang(){var cho=i;clearTimeout(tuSang.h);tuSang.h=setTimeout(function(){if(i===cho)tiep();},450);}
+function boQua(k){return '<button class="nut mong" data-bo="'+k+'">Bỏ qua câu này</button>';}
+function ganBo(sau){Array.prototype.forEach.call(app.querySelectorAll('[data-bo]'),function(b){b.onclick=function(){delete D[b.getAttribute('data-bo')];D['bo_'+b.getAttribute('data-bo')]=1;luu();(sau||tiep)();};});}
+
+function hoiChon(k,cau,phu,tuy){
+  tuy=tuy||{};var b=LUA[k];
+  function html(){return (tuy.tren?tuy.tren():'')+'<h2>'+cau+'</h2>'+(phu?'<p class="phu">'+phu+'</p>':'')+'<div role="radiogroup" aria-label="'+cau.replace(/"/g,'')+'">'+b.map(function(x,n){var co=String(D[k])===String(x[1])&&D[k]!=null;return '<button class="chon'+(co?' co':'')+'" role="radio" aria-checked="'+co+'" data-n="'+n+'"><span class="o"></span><span>'+x[0]+'</span></button>';}).join('')+'</div>'+(tuy.duoi?tuy.duoi():'')+(tuy.batbuoc?'':boQua(k));}
+  function ve1(){var y=window.pageYOffset;man(html(),{cho:D[k]==null&&!D['bo_'+k]});if(D[k]!=null&&ve1.lan)window.scrollTo(0,y);ve1.lan=1;
+    Array.prototype.forEach.call(app.querySelectorAll('.chon'),function(n){n.onclick=function(){D[k]=b[+n.getAttribute('data-n')][1];delete D['bo_'+k];luu();ve1();var m=app.querySelector('.chon.co');if(m)m.focus({preventScroll:true});if(!(tuy.duoi&&tuy.duoi()))tuSang();};});
+    ganBo();if(tuy.gan)tuy.gan(ve1);}
+  ve1();
+}
+function hoiVach(k,cau,phu,trai,phai,noi){ /* vạch 15 cm quy đổi: lưu 0..150 (mm) tính từ đầu trái */
+  man('<h2>'+cau+'</h2>'+(phu?'<p class="phu">'+phu+'</p>':'')+'<div class="vach'+(D[k]!=null?' co':'')+'" id="vach" role="slider" tabindex="0" aria-label="'+cau+'" aria-valuemin="0" aria-valuemax="150" aria-valuenow="'+(D[k]==null?0:D[k])+'"><div class="duong"></div><div class="kim"></div></div><div class="haidau"><span>'+trai+'</span><span>'+phai+'</span></div><div class="cach"></div><p class="phu">Chạm vào chỗ đúng với anh/chị trên vạch. Có thể kéo lại.</p>'+(noi?'<p id="noi" role="status" style="min-height:31px;font-weight:600"></p>':'')+boQua(k),{cho:D[k]==null&&!D['bo_'+k]});
+  var v=document.getElementById('vach'),kim=v.querySelector('.kim'),giu=false;
+  function dat(m){D[k]=Math.max(0,Math.min(150,Math.round(m)));delete D['bo_'+k];kim.style.left=(D[k]/1.5)+'%';v.className='vach co';v.setAttribute('aria-valuenow',D[k]);luu();duoc();doc();}
+  function doc(){var o=document.getElementById('noi');if(o&&D[k]!=null)o.textContent='Anh/chị chấm: làm được khoảng '+Math.round((100-D[k]/1.5)/5)*5+'%.';}
+  if(D[k]!=null){kim.style.left=(D[k]/1.5)+'%';doc();}
+  function tu(e){var r=v.getBoundingClientRect(),x=(e.touches?e.touches[0]:e).clientX;dat((x-r.left)/r.width*150);}
+  if(window.PointerEvent){v.onpointerdown=function(e){giu=true;try{v.setPointerCapture(e.pointerId);}catch(_){}tu(e);};v.onpointermove=function(e){if(giu)tu(e);};v.onpointerup=v.onpointercancel=function(){giu=false;};}
+  else{v.ontouchstart=v.ontouchmove=function(e){e.preventDefault();tu(e);};v.onclick=tu;}
+  v.onkeydown=function(e){var d={ArrowLeft:-5,ArrowRight:5,Home:-999,End:999}[e.key];if(d){e.preventDefault();dat((D[k]==null?75:D[k])+d);}};
+  ganBo();
+}
+function buocThang(k,cau){return '<div class="bao"><p><b>'+cau+'</b></p><div class="so"><button type="button" data-so="-1" aria-label="Bớt một tháng">−</button><output>'+(D[k]==null?'… tháng':(D[k]===0?'dưới 1 tháng':D[k]+' tháng'))+'</output><button type="button" data-so="1" aria-label="Thêm một tháng">+</button></div></div>';}
+function ganThang(k,veLai){Array.prototype.forEach.call(app.querySelectorAll('[data-so]'),function(b){b.onclick=function(){D[k]=Math.max(0,Math.min(60,(D[k]==null?(b.getAttribute('data-so')>0?0:1):D[k])+(+b.getAttribute('data-so'))));luu();veLai();};});}
+
+/* ───────── quay, chụp ───────── */
+function duoiTep(f){var m=/\.([a-z0-9]{2,5})$/i.exec(f.name||'');if(m)return m[1].toLowerCase();var t=(f.type||'').split('/')[1]||'';return {quicktime:'mov','3gpp':'3gp',jpeg:'jpg'}[t]||t||'bin';}
+function doiTen(f,ten){var t=D.ma+'_'+ten+'.'+duoiTep(f);try{return new File([f],t,{type:f.type});}catch(e){f.tenMoi=t;return f;}}
+/* Quay ngay trong trang: chỉ dùng khi máy ghi được mp4 (Zalo nhận như video thường). Không được thì mở máy ảnh của điện thoại. */
+var LUONG_MAY=null, KHONG_QUAY=0;
+function kieuGhi(){if(KHONG_QUAY||!window.MediaRecorder||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!MediaRecorder.isTypeSupported)return '';return ['video/mp4;codecs=avc1.42E01F','video/mp4;codecs=avc1','video/mp4'].filter(function(x){return MediaRecorder.isTypeSupported(x);})[0]||'';}
+function tatMay(){if(LUONG_MAY){LUONG_MAY.getTracks().forEach(function(x){x.stop();});LUONG_MAY=null;}}
+function doc(chu){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(chu);u.lang='vi-VN';var g=speechSynthesis.getVoices().filter(function(v){return /^vi/i.test(v.lang);})[0];if(g)u.voice=g;else if(speechSynthesis.getVoices().length)return;u.rate=1.05;speechSynthesis.speak(u);}catch(e){}}
+var AM=null;function bip(cao){try{AM=AM||new (window.AudioContext||window.webkitAudioContext)();var o=AM.createOscillator(),v=AM.createGain();o.frequency.value=cao;v.gain.value=.16;o.connect(v);v.connect(AM.destination);o.start();o.stop(AM.currentTime+.13);}catch(e){}}
+function quayTrongTrang(c,xong,hong){
+  var kieu=kieuGhi(),lat=D.ben==='T',tong=c.nhip.reduce(function(a,b){return a+b[1];},0),huy=false,ghi=null,hen=[],khung=null;
+  var o=document.createElement('div');o.className='quay';o.setAttribute('role','dialog');o.setAttribute('aria-label','Đang quay '+c.ten);
+  o.innerHTML='<video autoplay playsinline muted></video><div class="khuon"></div><div class="tren" role="status" aria-live="assertive">Mở máy quay…</div><div class="duoi"><div class="thanh"></div><div class="hinhnho">'+(c.nam?motTuThe(0,lat):c.hinh(lat))+'</div><div class="dem"></div><button class="thoi" type="button">Dừng</button></div>';
+  document.body.appendChild(o);
+  var v=o.querySelector('video'),tren=o.querySelector('.tren'),dem=o.querySelector('.dem'),thanh=o.querySelector('.thanh');
+  function sau(ms,f){hen.push(setTimeout(function(){if(!huy)f();},ms));}
+  function dong(){huy=true;hen.forEach(clearTimeout);cancelAnimationFrame(khung);try{speechSynthesis.cancel();}catch(e){}if(o.parentNode)o.parentNode.removeChild(o);}
+  o.querySelector('.thoi').onclick=function(){if(ghi&&ghi.state!=='inactive'){ghi.onstop=null;ghi.stop();}dong();};
+  function sang(){try{var k=document.createElement('canvas');k.width=32;k.height=32;var x=k.getContext('2d');x.drawImage(v,0,0,32,32);var d=x.getImageData(0,0,32,32).data,t=0;for(var n=0;n<d.length;n+=4)t+=d[n]*.3+d[n+1]*.59+d[n+2]*.11;return t/1024;}catch(e){return 255;}}
+  function batDau(){
+    var manh=[],toi=255;
+    try{ghi=new MediaRecorder(LUONG_MAY,{mimeType:kieu,videoBitsPerSecond:3000000});}catch(e){dong();KHONG_QUAY=1;hong();return;}
+    ghi.ondataavailable=function(e){if(e.data&&e.data.size)manh.push(e.data);};
+    ghi.onerror=function(){dong();KHONG_QUAY=1;hong();};
+    ghi.onstop=function(){var b=new Blob(manh,{type:'video/mp4'});dong();if(b.size<2000){KHONG_QUAY=1;hong();return;}xong(new File([b],D.ma+'_'+c.tep+'.mp4',{type:'video/mp4'}),toi<45);};
+    ghi.start();var t0=performance.now(),het=0,da=-1;
+    (function chay(){if(huy)return;var g=(performance.now()-t0)/1000;thanh.style.transform='scaleX('+Math.min(1,g/tong)+')';
+      var a=0,n=0;while(n<c.nhip.length-1&&g>=a+c.nhip[n][1]){a+=c.nhip[n][1];n++;}
+      if(n!==da){da=n;tren.textContent=c.nhip[n][0];if(c.nam)o.querySelector('.hinhnho').innerHTML=motTuThe(n,lat);doc(c.nhip[n][0]);bip(660);}
+      dem.textContent=Math.max(1,Math.ceil(a+c.nhip[n][1]-g));if(!het&&g>tong/2){het=1;toi=sang();}
+      if(g>=tong){bip(990);if(navigator.vibrate)navigator.vibrate(120);ghi.stop();return;}khung=requestAnimationFrame(chay);})();
+  }
+  function demNguoc(){tren.textContent='Cho cả người vừa trong khung';doc(c.ten+'. Chuẩn bị');[3,2,1].forEach(function(n,m){sau(900+m*1000,function(){dem.textContent=n;bip(440);});});sau(3900,batDau);}
+  function co(l){if(huy){l.getTracks().forEach(function(x){x.stop();});return;}LUONG_MAY=l;v.srcObject=l;var p=v.play();if(p&&p.catch)p.catch(function(){});demNguoc();}
+  if(LUONG_MAY&&LUONG_MAY.active)co(LUONG_MAY);
+  else navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}}}).then(co,function(){dong();KHONG_QUAY=1;hong();});
+}
+function manClip(c,so){
+  var lat=D.ben==='T';
+  function cham(){return '<div class="cham" aria-hidden="true">'+CLIP.map(function(x){return '<i class="'+(x.k===c.k?'nay':D[x.k]?'co':'')+'"></i>';}).join('')+'</div>';}
+  function ve1(moi,toi){
+    var f=TEP[c.k]&&TEP[c.k][0], da=D[c.k]||'', cu=da==='m'?'Anh/chị đã chọn quay bằng máy ảnh.':da.charAt(0)==='x'?'Anh/chị đã chọn không làm động tác này.':'';
+    man(cham()+(f?'<p class="xongclip">'+(toi?'':'<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="var(--xanh)"/><path d="M13 24 L20 31 L33 16" fill="none" stroke="var(--chu-tren-xanh)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>')+(toi?'Clip hơi tối, ra chỗ sáng hơn quay lại nhé':'Xong động tác '+so+' trên 5')+'</p><video controls playsinline muted'+(moi?' autoplay loop':'')+' src="'+f.url+'"></video><p>Thấy rõ cả vai và bàn tay không?</p><button class="nut" id="quaylai">Quay lại động tác này lần nữa</button>':
+       '<p class="phu" style="margin:0">Động tác '+so+' trên 5</p><h2>'+c.ten+'</h2>'+(cu?'<div class="bao"><p>'+cu+'</p></div>':'')+c.hinh(lat)+'<p>'+c.lam+'</p><div class="haicot">'+choDung(c.cho,lat)+'<p style="margin:0"><b>Người quay:</b> '+c.quay+'</p></div>'+
+       (cu?'<button class="nut" id="quaylai">Quay động tác này</button><div class="cach"></div>':'')+'<button class="nut" id="khong">Không làm được động tác này</button><button class="nut mong" id="tuquay">Tôi quay bằng máy ảnh, gửi sau</button>')+
+      '<input type="file" id="tep" accept="video/*" capture="environment" tabindex="-1" aria-hidden="true">',f?{tiep:so<5?'Rõ, làm tiếp':'Rõ, quay xong rồi'}:cu?{}:{tiep:'Quay',khiTiep:quay});
+    var t=document.getElementById('tep');
+    t.onchange=function(){var x=t.files&&t.files[0];if(x)nhan(doiTen(x,c.tep),false);};
+    var q=document.getElementById('quaylai');if(q)q.onclick=quay;
+    var m=document.getElementById('tuquay');if(m)m.onclick=function(){delete TEP[c.k];catTep(c.k);D[c.k]='m';luu();tiep();};
+    var k=document.getElementById('khong');if(k)k.onclick=lyDo;
+  }
+  function nhan(f,toi){if(TEP[c.k])URL.revokeObjectURL(TEP[c.k][0].url);TEP[c.k]=[{f:f,url:URL.createObjectURL(f)}];catTep(c.k);D[c.k]='f';luu();ve1(true,toi);}
+  function quay(){if(kieuGhi())quayTrongTrang(c,nhan,function(){var p=app.querySelector('main');var b=document.createElement('div');b.className='bao cam';b.innerHTML='<p>Trang chưa mở được máy quay. Bấm «Quay» lần nữa để dùng máy ảnh của điện thoại. Lên tới mức cao nhất thì giữ yên 5 giây.</p>';p.insertBefore(b,p.firstChild);window.scrollTo(0,0);});else document.getElementById('tep').click();}
+  function lyDo(){
+    man('<h2>Vì sao không làm được?</h2>'+[['dau','Làm thì đau'],['yeu','Tay yếu, không nhấc lên được'],['so','Chưa dám làm'],['nguoi','Không có người quay giúp']].map(function(x){return '<button class="chon" data-l="'+x[0]+'"><span class="o"></span><span>'+x[1]+'</span></button>';}).join('')+'<button class="nut mong" id="thoi">Quay về động tác</button>',{khongday:true});
+    Array.prototype.forEach.call(app.querySelectorAll('[data-l]'),function(b){b.onclick=function(){delete TEP[c.k];catTep(c.k);D[c.k]='x'+b.getAttribute('data-l');luu();tiep();};});
+    document.getElementById('thoi').onclick=function(){ve1();};
+  }
+  ve1();
+}
+function manAnh(k,cau,html,ten,nhieu){
+  function ve1(){
+    var a=TEP[k]||[];
+    man('<h2>'+cau+'</h2>'+html+(a.length?'<div class="anhnho">'+a.map(function(x){return '<img src="'+x.url+'" alt="Ảnh đã chụp">';}).join('')+'</div>':'')+
+     (a.length?'<button class="nut" id="chup">'+(nhieu?'Chụp thêm tấm nữa':'Chụp lại')+'</button>':'<button class="nut" id="khong">'+(k==='phim'?'Không có phim':'Không chụp được')+'</button>')+
+     '<input type="file" id="tep" accept="image/*"'+(nhieu?' multiple':' capture="environment"')+' tabindex="-1" aria-hidden="true">',a.length?{}:{tiep:'Chụp ảnh',khiTiep:function(){document.getElementById('tep').click();}});
+    var t=document.getElementById('tep');
+    t.onchange=function(){var fs=t.files||[];if(!fs.length)return;if(!nhieu)a=[];for(var n=0;n<fs.length;n++)a.push({f:doiTen(fs[n],ten+'-'+(a.length+1)),url:URL.createObjectURL(fs[n])});TEP[k]=a;catTep(k);D[k]='f'+a.length;luu();ve1();};
+    var ch=document.getElementById('chup');if(ch)ch.onclick=function(){t.click();};
+    var x=document.getElementById('khong');if(x)x.onclick=function(){D[k]='x';luu();tiep();};
+  }
+  ve1();
+}
+
+/* ───────── các màn ───────── */
+var MAN={
+ chao:function(){
+  man('<h1>Khám vai tại nhà</h1><p>Các bác sĩ khoa Chi trên, Bệnh viện Quân y 175 muốn biết vai mổ của anh/chị đã hồi phục đến đâu.</p>'+
+   (D.goi==='du'?'<div class="bao"><p><b>Khoảng 5 phút, làm theo hình là được</b></p><p>Quay 5 động tác, trang tự đếm giây và nhắc từng nhịp.<br>Trả lời vài câu, rồi gửi qua Zalo.</p><p><b>Cần có:</b> một người cầm điện thoại, áo hở vai, chỗ sáng.</p></div>':'<div class="bao"><p>Khoảng 2 phút. Lần này chỉ trả lời vài câu và chụp vết mổ, <b>không giơ tay, không tập gì thêm</b>.</p></div>')+
+   (hopLe(D.ma)&&P.ma?'':'<p><b>Mã bác sĩ đã nhắn cho anh/chị</b></p><p><input type="text" id="ma" inputmode="text" autocapitalize="characters" autocomplete="off" placeholder="Ví dụ SC000" aria-label="Mã bác sĩ đã nhắn" value="'+(hopLe(D.ma)?D.ma:'')+'"></p>')+
+   '<label class="dongy"><input type="checkbox" id="dy"'+(D.dy?' checked':'')+'><span>Tôi đồng ý gửi câu trả lời'+(D.goi==='du'?', ảnh và clip vai':' và ảnh vai')+' của tôi cho bác sĩ để đánh giá kết quả sau mổ.</span></label>'+
+   '<p class="phu">Trang này không hỏi tên và không tự gửi gì đi. Cuối cùng anh/chị tự gửi cho bác sĩ qua Zalo. Không muốn làm thì thôi, việc khám và điều trị vẫn như cũ.</p>',{tiep:'Bắt đầu',cho:true,khiTiep:function(){dungLuong();tiep();}});
+  var o=document.getElementById('ma'),d=document.getElementById('dy');
+  function xet(){if(o){var m=o.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(hopLe(m))D.ma=m;else D.ma='';}D.dy=d.checked?1:0;document.getElementById('tiep').disabled=!(D.dy&&hopLe(D.ma));if(hopLe(D.ma))luu();}
+  d.onchange=xet;if(o)o.oninput=xet;xet();
+ },
+ dau:function(){
+  D.dau=D.dau||[];
+  function ve1(){var y=window.pageYOffset;
+   man('<h2>Mấy ngày nay có dấu hiệu nào sau đây không?</h2><p class="phu">Có thể chọn nhiều ô.</p>'+DAU.concat([['khong','Không có dấu hiệu nào']]).map(function(x){var co=D.dau.indexOf(x[0])>=0;return '<button class="chon vuong'+(co?' co':'')+'" role="checkbox" aria-checked="'+co+'" data-d="'+x[0]+'"><span class="o"></span><span>'+x[1]+'</span></button>';}).join(''),{cho:!D.dau.length,khiTiep:function(){dungLuong();var n=D.do_dang?LUONG.indexOf(D.do_dang):-1;delete D.do_dang;if(n>1&&D.dau[0]==='khong'){i=n;ve();}else tiep();}});
+   if(ve1.lan)window.scrollTo(0,y);ve1.lan=1;
+   Array.prototype.forEach.call(app.querySelectorAll('[data-d]'),function(b){b.onclick=function(){var k=b.getAttribute('data-d'),n=D.dau.indexOf(k);if(k==='khong')D.dau=n>=0?[]:['khong'];else{D.dau=D.dau.filter(function(z){return z!=='khong'&&z!==k;});if(n<0)D.dau.push(k);}luu();ve1();};});}
+  ve1();
+ },
+ goi_bs:function(){
+  var nang=D.dau.indexOf('kt')>=0;
+  if(nang)man('<h1>Gọi 115 ngay bây giờ</h1><p>Khó thở hoặc đau ngực sau mổ phải được khám cấp cứu. Gọi 115, hoặc nhờ người nhà đưa tới bệnh viện gần nhất.</p><a class="nut chinh" href="tel:115">Gọi 115</a><div class="cach"></div><p class="phu">Trang này để sau. Đừng giơ tay hay tập thêm.</p><button class="nut mong" id="sau">Tôi đã gọi, hoặc đã được bác sĩ xem</button>',{khongday:true});
+  else man('<h2>Anh/chị gọi bác sĩ trong hôm nay</h2><p>Gọi lại đúng số bác sĩ đã liên hệ với anh/chị, hoặc nhắn vào khung chat Zalo đó.</p><p><b>Đừng giơ tay hay tập thêm</b> cho tới khi bác sĩ dặn. Trang chỉ hỏi thêm vài câu và chụp vết mổ.</p>',{tiep:'Tôi hiểu, làm tiếp'});
+  var b=document.getElementById('sau');if(b)b.onclick=tiep;
+ },
+ ben:function(){hoiChon('ben','Anh/chị mổ vai bên nào?','',{batbuoc:true});},
+ thuan:function(){hoiChon('thuan','Anh/chị thuận tay nào?');},
+ v:function(){
+  function ve1(){
+   man('<h2>Ngay lúc này vai mổ đau mấy điểm?</h2><div class="haidau" style="margin-bottom:12px"><span>0: không đau</span><span>10: đau không chịu nổi</span></div><div class="muoi" role="radiogroup" aria-label="Điểm đau">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(n){return '<button role="radio" aria-checked="'+(D.v===n)+'" class="'+(D.v===n?'co':'')+'" data-v="'+n+'">'+n+'</button>';}).join('')+'</div>'+boQua('v'),{cho:D.v==null&&!D.bo_v});
+   Array.prototype.forEach.call(app.querySelectorAll('[data-v]'),function(b){b.onclick=function(){D.v=+b.getAttribute('data-v');delete D.bo_v;luu();ve1();tuSang();};});ganBo();}
+  ve1();},
+ a:function(){hoiVach('a','Trong 24 giờ qua, lúc sinh hoạt bình thường, vai đau nhất tới đâu?','','Không đau','Đau không chịu nổi');},
+ ngu:function(){hoiChon('ngu','Tuần qua, vai có làm anh/chị mất ngủ không?');},
+ cv:function(){hoiVach('cv','Tuần qua, vai cho anh/chị làm được bao nhiêu việc hằng ngày?','','Làm được hết','Không làm được gì',1);},
+ gt:function(){hoiVach('gt','Còn thể thao, vui chơi, việc lúc rảnh thì làm được bao nhiêu?','','Làm được hết','Không làm được gì',1);},
+ tt:function(){hoiChon('tt','Tay bên mổ với thoải mái cao nhất tới đâu?','',{tren:function(){var k=null;LUA.tt.forEach(function(x,n){if(D.tt!=null&&x[1]===D.tt)k=n;});return mucTay(k);}});},
+ ssv:function(){
+  man('<h2>Nếu vai bình thường là 100 phần, vai mổ hiện được mấy phần?</h2><p class="to" id="so">'+(D.ssv==null?'…':D.ssv)+'</p><div class="vach'+(D.ssv!=null?' co':'')+'" id="vach" role="slider" tabindex="0" aria-label="Số phần so với vai bình thường" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+(D.ssv||0)+'"><div class="duong"></div><div class="kim"></div></div><div class="haidau"><span>0: không dùng được</span><span>100: như vai bình thường</span></div><div class="cach"></div>'+boQua('ssv'),{cho:D.ssv==null&&!D.bo_ssv});
+  var v=document.getElementById('vach'),kim=v.querySelector('.kim'),giu=false;
+  function dat(x){D.ssv=Math.max(0,Math.min(100,Math.round(x/5)*5));delete D.bo_ssv;kim.style.left=D.ssv+'%';v.className='vach co';v.setAttribute('aria-valuenow',D.ssv);document.getElementById('so').textContent=D.ssv;luu();duoc();}
+  if(D.ssv!=null)kim.style.left=D.ssv+'%';
+  function tu(e){var r=v.getBoundingClientRect(),x=(e.touches?e.touches[0]:e).clientX;dat((x-r.left)/r.width*100);}
+  if(window.PointerEvent){v.onpointerdown=function(e){giu=true;try{v.setPointerCapture(e.pointerId);}catch(_){}tu(e);};v.onpointermove=function(e){if(giu)tu(e);};v.onpointerup=v.onpointercancel=function(){giu=false;};}
+  else{v.ontouchstart=v.ontouchmove=function(e){e.preventDefault();tu(e);};v.onclick=tu;}
+  v.onkeydown=function(e){var d={ArrowLeft:-5,ArrowRight:5,Home:-999,End:999}[e.key];if(d){e.preventDefault();dat((D.ssv==null?50:D.ssv)+d);}};
+  ganBo();},
+ dl:function(){hoiChon('dl','Anh/chị đã đi làm lại chưa?','',{duoi:function(){return D.dl==='1'||D.dl==='2'?buocThang('dlt','Sau mổ mấy tháng thì đi làm lại?'):'';},gan:function(v){ganThang('dlt',v);}});},
+ th:function(){hoiChon('th','Anh/chị có chơi thể thao lại không?','',{duoi:function(){return D.th==='1'?buocThang('tht','Sau mổ mấy tháng thì chơi lại?'):'';},gan:function(v){ganThang('tht',v);}});},
+ hl:function(){hoiChon('hl','Anh/chị hài lòng với kết quả mổ tới mức nào?');},
+ cl:function(){hoiChon('cl','Nếu được chọn lại, anh/chị có đồng ý mổ không?');},
+ nv:function(){hoiChon('nv','Từ lúc ra viện, vai mổ có phải nằm viện hoặc mổ lại không?','',{duoi:function(){return D.nv==='1'?'<div class="bao"><p><b>Ở đâu, vì sao?</b></p><input type="text" id="nvg" maxlength="160" aria-label="Ở đâu, vì sao" value="'+String(D.nvg||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'"></div>':'';},gan:function(){var o=document.getElementById('nvg');if(o)o.oninput=function(){D.nvg=o.value;luu();};}});},
+ truoc_quay:function(){
+  man('<h1>Đưa điện thoại cho người quay</h1><ul class="buoc"><li><b>Giơ tới mức chưa đau thì dừng</b>Đau nhói thì ngừng luôn, bỏ động tác đó.</li><li><b>Để hở vai mổ</b>Có thể đeo khẩu trang nếu không muốn quay mặt.</li><li><b>Bật tiếng điện thoại</b>Máy đọc to từng nhịp, người bệnh nghe và làm theo.</li></ul>'+
+  (/Zalo/i.test(navigator.userAgent)?'<div class="bao cam"><p>Nếu bấm «Quay clip» mà máy quay không mở, bấm dấu ba chấm ở góc trên rồi chọn mở bằng trình duyệt. Hoặc quay bằng máy ảnh điện thoại như thường.</p></div>':''),{tiep:'Bắt đầu quay'});
+ },
+ seo:function(){manAnh('seo','Chụp ảnh vết mổ','<p>Nhờ người nhà chụp phía sau vai, cách khoảng hai gang tay, đủ sáng, lấy trọn vết mổ. Không gỡ băng nếu bác sĩ chưa cho gỡ.</p>','vet-mo',false);},
+ phim:function(){manAnh('phim','Có phim X-quang hoặc CT vai thì chụp lại giúp','<p>Cả phim <b>trước khi mổ</b> lẫn phim mới chụp ở nơi khác. Áp phim lên cửa sổ sáng, tắt đèn flash, chụp trọn từng tấm sao cho đọc được ngày. Chụp cả tờ kết quả.</p><p class="phu">Không cần đi chụp phim mới vì trang này.</p>','phim',true);},
+ gui:function(){manGui();}
+};
+CLIP.forEach(function(c,n){MAN[c.k]=function(){manClip(c,n+1);};});
+
+/* ───────── kết quả để gửi ───────── */
+function hai(n){return (n<10?'0':'')+n;}
+function so1(x){return (Math.round(x)/10).toFixed(1).replace('.',',');}
+function kiem(s){var t=7;for(var n=0;n<s.length;n++)t=(t*31+s.charCodeAt(n))%46656;return ('00'+t.toString(36)).slice(-3);}
+function ketQua(){
+  var g=D.xong||(D.xong=Date.now()),t=new Date(g),ngay=t.getFullYear()+'-'+hai(t.getMonth()+1)+'-'+hai(t.getDate());
+  var x=[],m=['KQ2','ma.'+D.ma,'goi.'+(D.som?'som':'du'),'ngay.'+ngay,'gio.'+hai(t.getHours())+hai(t.getMinutes())];
+  x.push('KẾT QUẢ KHÁM VAI TẠI NHÀ');
+  x.push('Mã '+D.ma+', '+hai(t.getDate())+'/'+hai(t.getMonth()+1)+'/'+t.getFullYear());
+  x.push('Vai mổ: '+(D.ben==='T'?'trái':'phải')+'');
+  m.push('ben.'+(D.ben||''),'thuan.'+(D.thuan||''));
+  var co=(D.dau||[]).filter(function(k){return k!=='khong';});
+  x.push('Dấu hiệu cần báo: '+(co.length?co.map(function(k){return DAU.filter(function(z){return z[0]===k;})[0][1].toLowerCase();}).join('; '):'không'));
+  m.push('dau.'+(co.length?co.join('-'):'0'));
+  x.push('Đau lúc này: '+(D.v==null?'bỏ qua':D.v+'/10'));m.push('v.'+(D.v==null?'K':D.v));
+  x.push('Đau nhất trong 24 giờ: '+(D.a==null?'bỏ qua':so1(D.a)+'/15'));m.push('a.'+(D.a==null?'K':D.a));
+  x.push('Mất ngủ vì vai: '+(D.ngu==null?'bỏ qua':nhan('ngu',D.ngu).toLowerCase()));m.push('ngu.'+(D.ngu==null?'K':D.ngu));
+  if(!D.som){
+   x.push('Việc hằng ngày: '+(D.cv==null?'bỏ qua':'làm được '+Math.round(100-D.cv/1.5)+'%'));m.push('cv.'+(D.cv==null?'K':D.cv));
+   x.push('Thể thao, việc lúc rảnh: '+(D.gt==null?'bỏ qua':'làm được '+Math.round(100-D.gt/1.5)+'%'));m.push('gt.'+(D.gt==null?'K':D.gt));
+   x.push('Tay với tới: '+(D.tt==null?'bỏ qua':nhan('tt',D.tt).toLowerCase()));m.push('tt.'+(D.tt==null?'K':D.tt));
+   x.push('So với vai bình thường: '+(D.ssv==null?'bỏ qua':D.ssv+'%'));m.push('ssv.'+(D.ssv==null?'K':D.ssv));
+   x.push('Đi làm: '+(D.dl==null?'bỏ qua':nhan('dl',D.dl).toLowerCase()+((D.dl==='1'||D.dl==='2')&&D.dlt!=null?', sau mổ '+(D.dlt||'dưới 1')+' tháng':'')));m.push('dl.'+(D.dl==null?'K':D.dl),'dlt.'+((D.dl==='1'||D.dl==='2')&&D.dlt!=null?D.dlt:''));
+   if(D.them)x.push('Thể thao trở lại: '+(D.th==null?'bỏ qua':nhan('th',D.th).toLowerCase()+(D.th==='1'&&D.tht!=null?', sau mổ '+(D.tht||'dưới 1')+' tháng':'')));m.push('th.'+(D.th==null?'K':D.th),'tht.'+(D.th==='1'&&D.tht!=null?D.tht:''));
+   if(D.them)x.push('Hài lòng: '+(D.hl==null?'bỏ qua':nhan('hl',D.hl).toLowerCase()));m.push('hl.'+(D.hl==null?'K':D.hl));
+   if(D.them)x.push('Chọn lại vẫn mổ: '+(D.cl==null?'bỏ qua':nhan('cl',D.cl).toLowerCase()));m.push('cl.'+(D.cl==null?'K':D.cl));
+  }
+  var g1=(D.nvg||'').replace(/[\n\r]/g,', ').trim();
+  if(D.them&&!D.som)x.push('Nằm viện hoặc mổ lại vì vai: '+(D.nv==null?'bỏ qua':(D.nv==='1'?'có'+(g1?' ('+g1+')':''):'không')));m.push('nv.'+(D.nv==null?'K':D.nv));
+  if(D.quay){
+   var LD={dau:'đau',yeu:'yếu',so:'chưa dám',nguoi:'không có người quay'};
+   x.push('Clip: '+CLIP.map(function(c,n){var v=D[c.k]||'';return (n+1)+' '+(v==='f'||v==='m'?'có':v.charAt(0)==='x'?'không làm ('+LD[v.slice(1)]+')':'chưa quay');}).join(', '));
+   CLIP.forEach(function(c){var v=D[c.k]||'';m.push(c.k+'.'+(v||'K'));});
+  }
+  x.push('Ảnh vết mổ: '+(/^f/.test(D.seo||'')?'có':'không')+'. Ảnh phim: '+(/^f(\d+)/.test(D.phim||'')?RegExp.$1+' tấm':'không'));
+  m.push('seo.'+(D.seo||'K'),'phim.'+(D.phim||'K'));
+  var s=m.join('_');
+  x.push(s+'_ck.'+kiem(s));
+  return x.join('\n');
+}
+function chep(chu,xong){
+  function cu(){var t=document.getElementById('kq');t.focus();t.select();t.setSelectionRange(0,99999);var ok=false;try{ok=document.execCommand('copy');}catch(e){}xong(ok);}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(chu).then(function(){xong(true);},cu);else cu();
+}
+function manGui(){
+  var kq=ketQua();luu();
+  var ds=[],CQ=D.quay?CLIP:[],nguy=(D.dau||[]).filter(function(k){return k!=='khong';});CQ.forEach(function(c){(TEP[c.k]||[]).forEach(function(x){ds.push(x);});});['seo','phim'].forEach(function(k){(TEP[k]||[]).forEach(function(x){ds.push(x);});});
+  var tay=CQ.filter(function(c){return D[c.k]==='m';}).length, mat=CQ.filter(function(c){return D[c.k]==='f'&&!TEP[c.k];}).length+(['seo','phim'].filter(function(k){return /^f/.test(D[k]||'')&&!TEP[k];}).length);
+  var duocChia=false;try{duocChia=!!(ds.length&&navigator.canShare&&navigator.canShare({files:[ds[0].f]}));}catch(e){}
+  var bao=nguy.length?'<div class="bao do"><p>'+(nguy.indexOf('kt')>=0?'Còn khó thở, đau ngực thì gọi 115 ngay.':'Nhớ gọi bác sĩ trong hôm nay về dấu hiệu anh/chị vừa chọn.')+' Đừng giơ tay.</p></div>':'';
+  var oChu='<textarea id="kq" readonly aria-label="Câu trả lời để gửi">'+kq.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea><div class="cach"></div>';
+  man('<h1>Bước cuối: gửi cho bác sĩ</h1>'+bao+'<p>Trang này <b>chưa gửi gì</b>.</p>'+
+   (duocChia?'<button class="nut chinh" id="chia">Gửi '+ds.length+' clip, ảnh qua Zalo</button><p class="phu" style="margin-top:10px">Chọn Zalo, rồi chọn khung chat với bác sĩ.</p><p class="thongbao" id="tb2" role="status"></p><div class="bao"><p><b>Rồi gửi nốt câu trả lời</b></p>'+oChu+'<button class="nut chinh" id="chep">Chép câu trả lời</button><p class="thongbao" id="tb1" role="status"></p><p class="phu">Mở Zalo, nhấn giữ vào ô nhắn tin với bác sĩ, chọn Dán, bấm Gửi.</p></div><details><summary>Gửi từng clip</summary>'+ds.map(function(x,n){return '<button class="nut" style="margin-top:8px" data-t="'+n+'">'+(x.f.name||x.f.tenMoi)+'</button>';}).join('')+'</details>':
+    '<div class="bao"><p><b>Gửi câu trả lời</b></p>'+oChu+'<button class="nut chinh" id="chep">Chép câu trả lời</button><p class="thongbao" id="tb1" role="status"></p><p class="phu">Mở Zalo, nhấn giữ vào ô nhắn tin với bác sĩ, chọn Dán, bấm Gửi.</p></div>'+
+    (ds.length?'<div class="bao"><p><b>Gửi '+ds.length+' clip, ảnh</b></p><p>Bấm từng dòng để lưu về máy, rồi mở Zalo và gửi như gửi ảnh thường.</p>'+ds.map(function(x){var ten=x.f.name||x.f.tenMoi;return '<a class="nut" style="margin-bottom:8px" href="'+x.url+'" download="'+ten+'">Lưu '+ten+'</a>';}).join('')+'</div>':''))+
+   (tay?'<div class="bao"><p><b>Gửi '+tay+' clip đã quay bằng máy ảnh</b></p><p>Mở Zalo, bấm nút ảnh, chọn các clip theo thứ tự động tác 1 đến 5.</p></div>':'')+
+   (mat?'<div class="bao cam"><p>'+mat+' clip hoặc ảnh không còn trong trang. Bấm «Lùi» để quay hoặc chụp lại, hoặc dùng máy ảnh điện thoại rồi gửi qua Zalo.</p></div>':'')+
+   '<button class="nut mong" id="xoa">Đã gửi xong, xoá câu trả lời trên máy này</button>',{khongday:true});
+  var lm=document.createElement('button');lm.className='nut';lm.textContent='Lùi';lm.onclick=function(){delete D.xong;lui();};app.querySelector('main').appendChild(lm);
+  document.getElementById('chep').onclick=function(){chep(kq,function(ok){document.getElementById('tb1').textContent=ok?'Đã chép. Giờ mở Zalo và dán vào khung chat với bác sĩ.':'Máy không cho chép tự động. Nhấn giữ vào ô chữ phía trên, chọn Chép.';});};
+  function chia(fs){return navigator.share({files:fs,text:kq}).then(function(){var t=document.getElementById('tb2');if(t)t.textContent='Mở Zalo xem lại: thấy đủ clip và phần chữ «KẾT QUẢ…» là xong. Thiếu phần chữ thì chép và dán bên dưới.';},function(e){var t=document.getElementById('tb2');if(t&&e&&e.name!=='AbortError')t.textContent='Chưa gửi được cả loạt. Mở «Gửi từng clip» bên dưới.';});}
+  var c=document.getElementById('chia');if(c)c.onclick=function(){chia(ds.map(function(x){return x.f;}));};
+  Array.prototype.forEach.call(app.querySelectorAll('[data-t]'),function(b){b.onclick=function(){chia([ds[+b.getAttribute('data-t')].f]);};});
+  document.getElementById('xoa').onclick=function(){if(!confirm('Xoá câu trả lời trên máy này? Chỉ xoá khi đã gửi xong cho bác sĩ.'))return;xoaTep();try{localStorage.removeItem(KHOA+D.ma);localStorage.removeItem(KHOA+'cuoi');}catch(e){}app.innerHTML='<main class="khung"><h1>Cảm ơn anh/chị</h1><p>Câu trả lời trên máy này đã xoá. Có gì bất thường ở vai, anh/chị cứ nhắn bác sĩ.</p></main>';};
+}
+
+/* ───────── trang in ra ảnh gửi Zalo: #in1=T | #in1=P | #in2=T | #in2=P ───────── */
+function trangIn(so,ben){
+  var lat=ben==='T';document.body.innerHTML='<div class="in" id="in"></div>';var o=document.getElementById('in');
+  function hang(c,n){return '<div class="hang">'+(c.nam?'':c.hinh(lat).replace('class="hinh" ',''))+'<div><h2>'+n+'. '+c.ten+'</h2>'+(c.nam?namTuThe(lat):'')+'<p>'+c.lam+(c.nam?'':' Giữ 3 giây.')+'</p><p class="cam">Người quay: '+c.quay+'</p></div></div>';}
+  if(so===1)o.innerHTML='<h1>Quay vai tại nhà (1/2)</h1><p>Vai mổ bên <b>'+(lat?'trái':'phải')+'</b>. Áo để hở vai. Mỗi clip khoảng 10 giây, cầm điện thoại dọc.</p><p class="cam">Giơ tới mức chưa đau thì dừng. Đang sốt, vết mổ chảy dịch hay tay tê yếu hơn thì đừng làm, gọi bác sĩ.</p><div style="height:18px"></div>'+hang(CLIP[0],1)+hang(CLIP[1],2)+hang(CLIP[2],3);
+  else o.innerHTML='<h1>Quay vai tại nhà (2/2)</h1><p>Vai mổ bên <b>'+(lat?'trái':'phải')+'</b>.</p><div style="height:18px"></div>'+hang(CLIP[3],4)+hang(CLIP[4],5)+
+    '<div class="hang" style="display:block"><h2>Chụp thêm ảnh</h2><p>Vết mổ: chụp phía sau vai, đủ sáng, lấy trọn vết mổ.</p><p>Phim X-quang, CT vai nếu có, nhất là phim <b>trước khi mổ</b>: áp lên cửa sổ sáng, tắt flash, đọc được ngày.</p></div>'+
+    '<div class="hang" style="display:block"><h2>Nhắn thêm cho bác sĩ</h2><p>Lúc này đau mấy điểm (0 là không đau, 10 là đau không chịu nổi)?</p><p>Vai có làm mất ngủ không? Đã đi làm lại chưa?</p><p>Vai bình thường là 100 phần, vai mổ được mấy phần?</p><p class="cam">Sốt, vết mổ chảy dịch, tay tê yếu hơn: gọi bác sĩ ngay.</p></div>';
+}
+
+/* ───────── mở trang ───────── */
+if(P.in1||P.in2){trangIn(P.in1?1:2,P.in1||P.in2);return;}
+document.getElementById('tinh').style.display='none';app.hidden=false;
+var GOI=P.goi==='du'?'du':'som';
+var maLink=(P.ma||'').toUpperCase();if(!maLink){try{maLink=localStorage.getItem(KHOA+'cuoi')||'';}catch(e){}}
+var cu=hopLe(maLink)?mo(maLink):null;
+D=cu||{};
+if(hopLe(maLink))D.ma=maLink;
+D.goi=GOI;D.them=P.them==='1'?1:0;
+dungLuong();
+i=cu&&cu.buoc?Math.max(0,LUONG.indexOf(cu.buoc)):0;
+if(!D.dy)i=0;
+function moDau(){if(cu)layTep(ve);else{if(hopLe(D.ma))xoaTep();ve();}}
+var lau=cu&&Date.now()-(cu.luc||0)>18e5;
+if(lau&&cu.xong&&cu.buoc==='gui'){ /* lần trước làm xong: có thể chưa gửi, nên hỏi chứ không xoá */
+  var n0=new Date(cu.xong);
+  man('<h1>Lần trước anh/chị đã làm xong</h1><p>Ngày '+n0.getDate()+'/'+(n0.getMonth()+1)+'. Anh/chị đã gửi cho bác sĩ chưa?</p><button class="nut chinh" id="chuagui">Chưa, mở lại để gửi</button><div class="cach"></div><button class="nut" id="dagui">Gửi rồi, làm lần mới</button>',{khongday:true});
+  document.getElementById('chuagui').onclick=function(){D.hoi_lai=1;moDau();};
+  document.getElementById('dagui').onclick=function(){cu=null;D={ma:maLink,goi:GOI,them:P.them==='1'?1:0};dungLuong();i=0;moDau();};
+}else{
+  /* bỏ dở quá 30 phút thì hỏi lại dấu hiệu nguy hiểm trước khi cho làm tiếp */
+  if(i>1&&lau){D.do_dang=cu.buoc;D.dau=[];delete D.xong;dungLuong();i=1;}
+  moDau();
+}
+window.addEventListener('hashchange',function(){location.reload();});
+window.addEventListener('beforeunload',function(e){if(Object.keys(TEP).length&&LUONG[i]!=='gui'){e.preventDefault();e.returnValue='';}});
+})();
+</script>
+</body>
+</html>
